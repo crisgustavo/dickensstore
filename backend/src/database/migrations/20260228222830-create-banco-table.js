@@ -57,6 +57,7 @@ module.exports = {
         defaultValue: 'manual',
       },
       token: Sequelize.JSONB,
+      principal: Sequelize.BOOLEAN,
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,

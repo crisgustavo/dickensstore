@@ -10,6 +10,13 @@ module.exports = {
         type: Sequelize.INTEGER,
         autoIncrement: true,
       },
+      cliente: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: { model: 'cliente', key: 'idCliente' },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE',
+      },
       endereco: Sequelize.STRING,
       numero: Sequelize.STRING,
       complemento: Sequelize.STRING,

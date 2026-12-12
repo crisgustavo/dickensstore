@@ -13,7 +13,7 @@ module.exports = {
       alvo: {
         allowNull: false,
         type: Sequelize.ENUM,
-        values: ['plataforma', 'titulo', 'autor', 'genero'], // Especificar values
+        values: ['plataforma', 'titulo', 'autor', 'genero'],
       },
       comentario: {
         type: Sequelize.TEXT,
@@ -25,10 +25,30 @@ module.exports = {
           max: 10,
         },
       },
-      produto: Sequelize.INTEGER,
-      autor: Sequelize.INTEGER,
-      genero: Sequelize.INTEGER,
-      cliente: Sequelize.INTEGER,
+      produto: {
+        type: Sequelize.INTEGER,
+        references: { model: 'produto', key: 'idProduto' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
+      autor: {
+        type: Sequelize.INTEGER,
+        references: { model: 'autor', key: 'idAutor' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
+      genero: {
+        type: Sequelize.INTEGER,
+        references: { model: 'genero', key: 'idGenero' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
+      cliente: {
+        type: Sequelize.INTEGER,
+        references: { model: 'cliente', key: 'idCliente' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,

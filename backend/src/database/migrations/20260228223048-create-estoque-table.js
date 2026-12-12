@@ -5,12 +5,18 @@ module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('estoque', {
       idEstoque: {
-        primaryKKey: true,
+        primaryKey: true,
         allowNull: false,
         type: Sequelize.INTEGER,
         autoIncrement: true,
       },
-      qtdAtiga: {
+      produto: {
+        type: Sequelize.INTEGER,
+        references: { model: 'produto', key: 'idProduto' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
+      qtdAntiga: {
         allowNull: false,
         type: Sequelize.FLOAT,
         defaultValue: 0,
