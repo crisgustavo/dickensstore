@@ -12,9 +12,10 @@ module.exports = {
       },
       produto: {
         type: Sequelize.INTEGER,
+        allowNull: false,
         references: { model: 'produto', key: 'idProduto' },
         onUpdate: 'CASCADE',
-        onDelete: 'SET NULL',
+        onDelete: 'CASCADE',
       },
       qtdAntiga: {
         allowNull: false,

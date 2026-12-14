@@ -33,6 +33,12 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'SET NULL',
       },
+      coletanea: {
+        type: Sequelize.INTEGER,
+        references: { model: 'coletanea', key: 'idColetanea' },
+        onUpdate: 'CASCADE',
+        onDelete: 'SET NULL',
+      },
       autor: {
         type: Sequelize.INTEGER,
         references: { model: 'autor', key: 'idAutor' },

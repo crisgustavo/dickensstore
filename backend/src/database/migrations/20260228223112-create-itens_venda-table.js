@@ -35,14 +35,14 @@ module.exports = {
         allowNull: false,
         references: { model: 'venda', key: 'idVenda' },
         onUpdate: 'CASCADE',
-        onDelete: 'SET NULL',
+        onDelete: 'CASCADE',
       },
       produto: {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: { model: 'produto', key: 'idProduto' },
         onUpdate: 'CASCADE',
-        onDelete: 'SET NULL',
+        onDelete: 'CASCADE',
       },
       cupom: {
         type: Sequelize.INTEGER,
@@ -56,7 +56,6 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'SET NULL',
       },
-      promocao: Sequelize.INTEGER,
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,

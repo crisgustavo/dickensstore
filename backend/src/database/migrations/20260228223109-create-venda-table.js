@@ -36,17 +36,17 @@ module.exports = {
       dataEntregue: Sequelize.STRING,
       cliente: {
         type: Sequelize.INTEGER,
-        allow: false,
+        allowNull: false,
         references: { model: 'cliente', key: 'idCliente' },
         onUpdate: 'CASCADE',
-        onDelete: 'SET NULL',
+        onDelete: 'CASCADE',
       },
       endereco: {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: { model: 'endereco', key: 'idEndereco' },
         onUpdate: 'CASCADE',
-        onDelete: 'SET NULL',
+        onDelete: 'CASCADE',
       },
       cupom: {
         type: Sequelize.INTEGER,

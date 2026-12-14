@@ -4,6 +4,7 @@ class Coletanea extends Model {
   static init(sequelize) {
     super.init(
       {
+        idColetanea: Sequelize.INTEGER,
         nome: Sequelize.STRING,
         descricao: Sequelize.STRING,
       },
